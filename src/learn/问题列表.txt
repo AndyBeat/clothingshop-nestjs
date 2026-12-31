@@ -150,3 +150,4 @@ RSA数据库加解密
     HTTPS证书: 目前非加密放在pem目录中, 分别为privateKey.pem和certificate.pem, 单点登录需要的公钥为azure-ad-certificate.pem
     其他RSA密钥对使用createRsaPem.mjs进行生成, 修改使用mongodb _id的规则生成文件夹目录, 按mongodb的_id排序, 优先使用最新的, 考虑如何能够排序
     RSA密钥对里面就是绑定非对称和对称的AES KEY, 系统数据任意地方加密根据加密方式使用密钥, 储存对应的uuid值
+    AesKey需要重新审核, 部分业务需要使用随机数然后用完销毁, 看什么地方使用pem目录下的固定key
