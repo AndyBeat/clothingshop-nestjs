@@ -61,6 +61,8 @@ export class JwtHttpService extends HttpAbstractService {
       adminId: this.options.userName,
       adminPws: Utils.aesEncrypt(this.options.password, aesKey),
     };
+    // 用完即销毁
+    aesKey.fill(0)
     // TODO 这里还缺少重试的次数,报错最多重试3次
     const loginObservable = this.makeObservable(
       this.service.post,

@@ -1107,6 +1107,7 @@ export class SystemConfigService {
         secretValue.secretText,
         secretPem.privatePem,
       );
+      // TODO 这个估计可能不能使用固定的aesKey,设计是每次都是随机的
       configInfo.configValue = await this.memoryCacheService.aesEncrypt(
         session.language,
         plainData,
